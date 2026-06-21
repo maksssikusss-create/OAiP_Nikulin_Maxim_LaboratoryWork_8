@@ -1,0 +1,107 @@
+﻿<Window x:Class="OAiP_Nikulin_Maxim_LaboratoryWork_9.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OAiP_Nikulin_Maxim_LaboratoryWork_9"
+        mc:Ignorable="d"
+        Title="Сортировка массивов" 
+        Height="600" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ЛЕВАЯ ПАНЕЛЬ -->
+        <StackPanel Grid.Column="0" Margin="0,0,15,0">
+
+            <!-- Генерация массива -->
+            <GroupBox Header="Сгенерировать массив:" Margin="0,0,0,15" Padding="10">
+                <StackPanel>
+                    <Slider x:Name="SliderSize" Minimum="5" Maximum="100" Value="20" 
+                            TickFrequency="1" IsSnapToTickEnabled="True"
+                            Margin="0,0,0,10"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Количество элементов массива: " VerticalAlignment="Center"/>
+                        <TextBox x:Name="TxtSize" Width="50" Text="20" Margin="5,0,0,0"/>
+                    </StackPanel>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BtnGenerate" Content="Сгенерировать массив" 
+                                Background="#42A5F5" Foreground="White"
+                                Padding="10,8" Margin="0,0,5,0" Click="BtnGenerate_Click"/>
+                        <Button x:Name="BtnLoadFile" Content="Массив из файла" 
+                                Background="#9E9E9E" Foreground="White"
+                                Padding="10,8" Grid.Column="1" Margin="5,0,0,0" Click="BtnLoadFile_Click"/>
+                    </Grid>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Методы сортировки -->
+            <GroupBox Header="Методы сортировки" Margin="0,0,0,15" Padding="10">
+                <StackPanel>
+                    <RadioButton x:Name="RbHeap" Content="Пирамидальная сортировка (HeapSort)" 
+                                 IsChecked="True" Margin="0,0,0,8" GroupName="SortMethod"/>
+                    <RadioButton x:Name="RbFlash" Content="Распределительная (FlashSort)" 
+                                 Margin="0,0,0,8" GroupName="SortMethod"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Результат сортировки -->
+            <GroupBox Header="Результат сортировки" Margin="0,0,0,15" Padding="10">
+                <StackPanel>
+                    <TextBlock x:Name="LblComparisons" Text="Количество сравнений: 0" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="LblPermutations" Text="Количество перестановок: 0" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="LblTime" Text="Время сортировки: 0" Margin="0,0,0,5"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Кнопки управления -->
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="BtnSort" Content="Начать сортировку" 
+                        Background="#66BB6A" Foreground="White"
+                        Padding="10,8" Margin="0,0,5,0" Click="BtnSort_Click"/>
+                <Button x:Name="BtnClear" Content="Очистить значения" 
+                        Background="#EF5350" Foreground="White"
+                        Padding="10,8" Grid.Column="1" Margin="5,0,0,0" Click="BtnClear_Click"/>
+            </Grid>
+
+            <Button x:Name="BtnSave" Content="Сохранить в файл" 
+                    Background="#0000FF" Foreground="White"
+                    Padding="10,8" Margin="0,0,0,10" Click="BtnSave_Click"/>
+
+            <Button x:Name="BtnAnalysis" Content="Анализ методов сортировки" 
+                    Background="#FFA726" Foreground="White"
+                    Padding="10,8" Click="BtnAnalysis_Click"/>
+        </StackPanel>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ -->
+        <GroupBox Grid.Column="1" Header="Визуализация" Padding="10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <TextBox x:Name="TxtOutput" 
+                         FontFamily="Consolas" 
+                         FontSize="12"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"
+                         Background="White"
+                         BorderThickness="1"
+                         BorderBrush="#CCCCCC"
+                         Padding="5"
+                         IsReadOnly="True"/>
+            </ScrollViewer>
+        </GroupBox>
+    </Grid>
+</Window>
